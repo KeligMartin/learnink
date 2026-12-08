@@ -1,5 +1,6 @@
 package com.learnink.query;
 
+import com.learnink.exam.ExamCatalog;
 import com.learnink.security.AuthenticatedUser;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -18,9 +19,11 @@ public class EngineController {
     }
 
     private final QueryExecutionStrategyRegistry registry;
+    private final ExamCatalog examCatalog;
 
-    public EngineController(QueryExecutionStrategyRegistry registry) {
+    public EngineController(QueryExecutionStrategyRegistry registry, ExamCatalog examCatalog) {
         this.registry = registry;
+        this.examCatalog = examCatalog;
     }
 
     @GetMapping
@@ -31,9 +34,15 @@ public class EngineController {
                 .toList();
     }
 
-    /** Schéma de la base de la source de données de l'utilisateur connecté. */
+    /** Schéma de la base de la source de données de l'utilisateur connecté, sans les tables de l'examen. */
     @GetMapping("/{engine}/schema")
     public SchemaDescription schema(@AuthenticationPrincipal AuthenticatedUser user, @PathVariable QueryEngine engine) {
-        return registry.get(engine).describeSchema(QueryTarget.of(user));
+        SchemaDescription schema = registry.get(engine).describeSchema(QueryTarget.of(user));
+        if (engine != QueryEngine.SQL) {
+            return schema;
+        }
+        return new SchemaDescription(schema.tables().stream()
+                .filter(table -> !examCatalog.isExamTable(user.datasource(), table.name()))
+                .toList());
     }
 }

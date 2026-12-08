@@ -11,6 +11,7 @@ import { MongoProfilePage } from './pages/MongoProfilePage';
 
 // Monaco et Chart.js ne sont chargés qu'à l'ouverture d'un exercice
 const ExercisePage = lazy(() => import('./pages/ExercisePage').then((m) => ({ default: m.ExercisePage })));
+const ExamPage = lazy(() => import('./pages/ExamPage').then((m) => ({ default: m.ExamPage })));
 
 export function App() {
   return (
@@ -27,6 +28,16 @@ export function App() {
                 <RequireAuth>
                   <Suspense fallback={<div className="page-loading">Chargement de l'éditeur…</div>}>
                     <ExercisePage />
+                  </Suspense>
+                </RequireAuth>
+              }
+            />
+            <Route
+              path="/examen"
+              element={
+                <RequireAuth>
+                  <Suspense fallback={<div className="page-loading">Chargement de l'éditeur…</div>}>
+                    <ExamPage />
                   </Suspense>
                 </RequireAuth>
               }

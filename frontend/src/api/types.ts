@@ -154,3 +154,16 @@ export interface StudentCredentials {
   student: Student;
   temporaryPassword: string;
 }
+
+/** Onglet « Examen » : sujet et tables de la source de données de l'utilisateur. */
+export interface Exam {
+  enabled: boolean;
+  title?: string | null;
+  schema?: SchemaDescription | null;
+}
+
+export interface ExamQueryResult {
+  result?: QueryResult | null;
+  error?: string | null;
+  hints: string[];
+}

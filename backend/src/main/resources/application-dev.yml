@@ -30,6 +30,8 @@ learnink:
         scripts:
           - classpath:sandbox/residence/schema.sql
           - classpath:sandbox/residence/data.sql
+          - classpath:sandbox/examen/erasmus/schema.sql
+          - classpath:sandbox/examen/erasmus/data.sql
           - classpath:sandbox/h2/lecteur.sql
       2:
         name: Transport de colis
@@ -43,6 +45,8 @@ learnink:
         scripts:
           - classpath:sandbox/transport/schema.sql
           - classpath:sandbox/transport/data.sql
+          - classpath:sandbox/examen/festival/schema.sql
+          - classpath:sandbox/examen/festival/data.sql
           - classpath:sandbox/h2/lecteur.sql
   seed:
     demo-users: true

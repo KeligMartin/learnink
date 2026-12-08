@@ -61,6 +61,16 @@ learnink:
       2:
         name: transport
         uri: ${LEARNINK_MONGO_2_URI:}
+  # Onglet « Examen » : requêtes libres sur les tables d'examen ajoutées à la base de chaque source de données
+  exam:
+    enabled: ${LEARNINK_EXAM_ENABLED:true}
+    datasets:
+      1:
+        name: erasmus
+        title: ErasMatch (Erasmus Tinder)
+      2:
+        name: festival
+        title: Gestion de festivals
   seed:
     exercises: true
     demo-users: false

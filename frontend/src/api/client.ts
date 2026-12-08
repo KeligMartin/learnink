@@ -1,6 +1,8 @@
 import type {
   Datasource,
   Engine,
+  Exam,
+  ExamQueryResult,
   ExerciseDetail,
   LoginResponse,
   MongoProfile,
@@ -96,6 +98,9 @@ export const api = {
   changeOwnDatasource: (datasource: number) =>
     request<User>('/admin/me/datasource', { method: 'PUT', body: JSON.stringify({ datasource }) }),
   resetStudentPassword: (id: number) => post<StudentCredentials>(`/admin/students/${id}/reset-password`),
+
+  exam: () => request<Exam>('/exam'),
+  examQuery: (query: string) => post<ExamQueryResult>('/exam/query', { query }),
 
   mongoProfile: () => request<MongoProfile>('/me/mongodb'),
   saveMongo: (uri: string) => request<MongoProfile>('/me/mongodb', { method: 'PUT', body: JSON.stringify({ uri }) }),
